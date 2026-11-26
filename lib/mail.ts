@@ -85,37 +85,37 @@ export type Enquiry = {
 };
 
 /**
- * Notify the team about a new enquiry.
+ * Send one notification to the team's inbox.
  *
- * Resolves to an error string rather than throwing: the caller has already
- * stored the enquiry, and a delivery failure must not turn a saved lead into
- * a 500 for the visitor. The string is recorded on the row so the failure is
- * visible in the dashboard.
+ * Resolves to an error string rather than throwing: every caller has already
+ * stored the submission, and a delivery failure must not turn a saved record
+ * into a 500 for the visitor. The string is recorded on the row so the failure
+ * is visible in the dashboard.
  */
-export async function sendEnquiryNotification(e: Enquiry): Promise<string | null> {
+async function notify(n: {
+  heading: string;
+  subject: string;
+  rows: [string, string][];
+  body: string;
+  replyName: string;
+  replyEmail: string;
+}): Promise<string | null> {
   if (!isMailConfigured()) return "SMTP is not configured";
 
-  const rows: [string, string][] = [
-    ["Name", e.name],
-    ["Email", e.email],
-    ["Company", e.company || "—"],
-    ["Service", e.service || "Not specified"],
-  ];
-
   const text =
-    rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nMessage:\n${e.message}\n`;
+    n.rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\n${n.body}\n`;
 
   const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;color:#111">
-  <h2 style="margin:0 0 16px;font-size:18px">New enquiry from orb-itworks.com</h2>
+  <h2 style="margin:0 0 16px;font-size:18px">${esc(n.heading)}</h2>
   <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:18px">
-    ${rows
+    ${n.rows
       .map(
         ([k, v]) =>
           `<tr><td style="padding:4px 16px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><strong>${esc(v)}</strong></td></tr>`,
       )
       .join("")}
   </table>
-  <div style="padding:14px 16px;background:#f6f7f9;border-radius:8px;white-space:pre-wrap">${esc(e.message)}</div>
+  <div style="padding:14px 16px;background:#f6f7f9;border-radius:8px;white-space:pre-wrap">${esc(n.body)}</div>
 </div>`;
 
   try {
@@ -123,13 +123,13 @@ export async function sendEnquiryNotification(e: Enquiry): Promise<string | null
       from: FROM,
       to: TO,
       /**
-       * Reply-To is the enquirer, so hitting reply in the mailbox answers the
-       * customer rather than the site's own mailbox. The From stays our
-       * authenticated address — sending as the visitor's domain would fail
-       * SPF/DMARC and land in spam.
+       * Reply-To is the sender, so hitting reply in the mailbox answers them
+       * rather than the site's own mailbox. The From stays our authenticated
+       * address: sending as the visitor's domain would fail SPF/DMARC and land
+       * in spam.
        */
-      replyTo: `${e.name} <${e.email}>`,
-      subject: `New enquiry: ${e.name}${e.company ? ` (${e.company})` : ""}`,
+      replyTo: `${n.replyName} <${n.replyEmail}>`,
+      subject: n.subject,
       text,
       html,
     });
@@ -137,4 +137,49 @@ export async function sendEnquiryNotification(e: Enquiry): Promise<string | null
   } catch (err) {
     return err instanceof Error ? err.message : "Unknown SMTP error";
   }
+}
+
+/** Notify the team about a new enquiry from the contact form. */
+export async function sendEnquiryNotification(e: Enquiry): Promise<string | null> {
+  return notify({
+    heading: "New enquiry from orb-itworks.com",
+    subject: `New enquiry: ${e.name}${e.company ? ` (${e.company})` : ""}`,
+    rows: [
+      ["Name", e.name],
+      ["Email", e.email],
+      ["Company", e.company || "—"],
+      ["Service", e.service || "Not specified"],
+    ],
+    body: `Message:\n${e.message}`,
+    replyName: e.name,
+    replyEmail: e.email,
+  });
+}
+
+export type GuestPostPitch = {
+  name: string;
+  email: string;
+  website?: string;
+  topic: string;
+  category?: string;
+  pitch: string;
+  samples?: string;
+};
+
+/** Notify the team about a new pitch from the Write for Us form. */
+export async function sendGuestPostNotification(p: GuestPostPitch): Promise<string | null> {
+  return notify({
+    heading: "New guest post pitch from orb-itworks.com",
+    subject: `Guest post pitch: ${p.topic}`,
+    rows: [
+      ["Name", p.name],
+      ["Email", p.email],
+      ["Website", p.website || "—"],
+      ["Topic", p.topic],
+      ["Category", p.category || "Not specified"],
+    ],
+    body: `Pitch:\n${p.pitch}${p.samples ? `\n\nWriting samples:\n${p.samples}` : ""}`,
+    replyName: p.name,
+    replyEmail: p.email,
+  });
 }

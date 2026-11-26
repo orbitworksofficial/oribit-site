@@ -76,6 +76,11 @@ const NAV: { label: string; items: NavItem[] }[] = [
         text: "Enquiries",
         icon: I("M4 4h16v16H4zM4 7l8 6 8-6"),
       },
+      {
+        href: "/admin/guest-posts",
+        text: "Guest posts",
+        icon: I("M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"),
+      },
     ],
   },
   {

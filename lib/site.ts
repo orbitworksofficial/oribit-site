@@ -39,6 +39,7 @@ export const INDEXABLE_ROUTES = [
   { path: "/products/aeo-geo", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/resources", priority: 0.6, changeFrequency: "monthly" as const },
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" as const },
+  { path: "/write-for-us", priority: 0.4, changeFrequency: "yearly" as const },
 ];
 
 /** Legal pages — reachable, but deliberately kept out of the index. */

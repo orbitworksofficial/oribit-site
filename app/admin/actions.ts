@@ -569,3 +569,31 @@ export async function deleteContactAction(fd: FormData): Promise<void> {
   await db.collection(COLLECTIONS.contacts).deleteOne({ _id: new ObjectId(id) });
   revalidatePath("/admin/contacts");
 }
+
+// --------------------------------------------------------- guest posts --
+
+const GUEST_POST_STATUSES = ["new", "accepted", "declined"] as const;
+
+/** Move a guest-post pitch between new, accepted and declined. */
+export async function setGuestPostStatusAction(fd: FormData): Promise<void> {
+  await requireUser();
+  const id = str(fd, "id");
+  if (!ObjectId.isValid(id)) return;
+  const status = str(fd, "status");
+  if (!(GUEST_POST_STATUSES as readonly string[]).includes(status)) return;
+  const db = await getDb();
+  await db
+    .collection(COLLECTIONS.guestPosts)
+    .updateOne({ _id: new ObjectId(id) }, { $set: { status } });
+  revalidatePath("/admin/guest-posts");
+}
+
+/** Permanently remove a guest-post pitch. */
+export async function deleteGuestPostAction(fd: FormData): Promise<void> {
+  await requireUser();
+  const id = str(fd, "id");
+  if (!ObjectId.isValid(id)) return;
+  const db = await getDb();
+  await db.collection(COLLECTIONS.guestPosts).deleteOne({ _id: new ObjectId(id) });
+  revalidatePath("/admin/guest-posts");
+}

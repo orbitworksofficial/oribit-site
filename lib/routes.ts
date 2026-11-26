@@ -111,6 +111,15 @@ export const ROUTES: Record<string, RouteChrome> = {
     title: "Contact Orbit Works | Book a Free IT Discovery Call",
     description: "Four offices, one inbox. Tell us what you are trying to move.",
   },
+  // Not in the nav; linked from the footer.
+  "/write-for-us": {
+    body: `${THEME} contact-template nav-black`,
+    nav: "black",
+    selected: null,
+    title: "Write for Us | Guest Posts on AI, Cloud and Software | OrbitWorks",
+    description:
+      "Pitch a guest post to OrbitWorks. We publish practical, original posts on AI, automation, cloud and software for business owners.",
+  },
   // Not in the nav, but linked from the footer and the cookie banner.
   "/legal": {
     body: `privacy-policy ${THEME} classic nav-black`,

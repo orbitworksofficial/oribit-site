@@ -23,6 +23,7 @@ const QUICK_LINKS = [
   { label: "About", href: "/about" },
   { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
+  { label: "Write for Us", href: "/write-for-us" },
 ];
 
 export default function SiteFooter() {

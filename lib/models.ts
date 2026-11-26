@@ -19,6 +19,7 @@ export const COLLECTIONS = {
   pageSeo: "page_seo",
   media: "media",
   contacts: "contacts",
+  guestPosts: "guest_posts",
 } as const;
 
 export type Role = "admin" | "author";
@@ -203,6 +204,37 @@ export type ContactDoc = {
   crmError?: string;
   /** Marked from the dashboard once someone has dealt with the enquiry. */
   handled: boolean;
+  /** Request metadata, for spam triage. Never shown as identity. */
+  userAgent?: string;
+  createdAt: Date;
+};
+
+/** Where a guest-post pitch stands. New until someone on the team decides. */
+export type GuestPostStatus = "new" | "accepted" | "declined";
+
+/**
+ * A pitch sent through the Write for Us form.
+ *
+ * Kept apart from `contacts` on purpose: a pitch is not a sales lead, and
+ * mixing them would put writers in the Enquiries count the team uses to
+ * judge whether the ads are working.
+ */
+export type GuestPostDoc = {
+  _id?: ObjectId;
+  name: string;
+  email: string;
+  /** Personal site, portfolio or LinkedIn. */
+  website?: string;
+  topic: string;
+  category?: string;
+  /** What the post will cover and why it fits. */
+  pitch: string;
+  /** Links to work the writer has already published. */
+  samples?: string;
+  status: GuestPostStatus;
+  /** Whether the notification email was sent successfully. */
+  emailed: boolean;
+  emailError?: string;
   /** Request metadata, for spam triage. Never shown as identity. */
   userAgent?: string;
   createdAt: Date;

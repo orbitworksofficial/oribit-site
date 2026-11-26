@@ -1382,6 +1382,41 @@ main h3.deco-l:before {
   border-color: var(--orbit);
 }
 
+/* Consent checkbox. Undoes the underlined-input treatment above, which would
+   otherwise stretch the box to full width and strip its tick. */
+.orbit-field .orbit-check {
+  align-items: flex-start;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  font-size: 1.6rem;
+  gap: 1.2rem;
+  letter-spacing: 0;
+  line-height: 1.5;
+  margin: 0;
+  text-transform: none;
+}
+
+.orbit-field .orbit-check input {
+  accent-color: var(--orbit);
+  appearance: auto;
+  border: 0;
+  flex: none;
+  height: 1.8rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  width: 1.8rem;
+}
+
+/* Spam honeypot: off-screen rather than display:none, which some bots skip. */
+.orbit-hp {
+  height: 1px;
+  left: -10000px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
 @media screen and (max-width: 743px) {
   .orbit-form form {
     gap: 2.8rem 0;
