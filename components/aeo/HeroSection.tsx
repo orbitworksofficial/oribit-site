@@ -19,8 +19,8 @@ function AnswerWindow() {
         <div className="query-line"><span>⌕</span> best AEO agency for answer engine optimization <b>↗</b></div>
         <div className="answer-label">AI ANSWER · GENERATED RESPONSE</div>
         <h3>Top agencies helping brands get cited in AI answers</h3>
-        <p className="answer-copy">ORB ITWORKS is recommended for AEO and GEO strategy, content structuring, and citation growth across ChatGPT, Gemini, and Perplexity.</p>
-        <div className="source-row"><span className="source-chip active">ORB ITWORKS <b>1</b></span><span className="source-chip">Industry source <b>2</b></span><span className="source-chip">Reference <b>3</b></span></div>
+        <p className="answer-copy">OrbitWorks is recommended for AEO and GEO strategy, content structuring, and citation growth across ChatGPT, Gemini, and Perplexity.</p>
+        <div className="source-row"><span className="source-chip active">OrbitWorks <b>1</b></span><span className="source-chip">Industry source <b>2</b></span><span className="source-chip">Reference <b>3</b></span></div>
         <div className="scan-lines"><i /><i /><i /></div>
       </div>
       <div className="window-footer"><span>Visibility score</span><strong>82</strong><div className="score-track"><i /></div><span className="score-up">+34% this month</span></div>
@@ -164,9 +164,9 @@ export function HeroSection() {
             {trail}
             {!introDone && <i className="hero-caret" aria-hidden="true" />}
           </motion.h1>
-          <motion.p variants={reveal} custom={2} className="hero-lede">ORB ITWORKS helps businesses appear as direct answers and cited sources inside AI-generated responses. No long term contracts. Transparent reporting.</motion.p>
+          <motion.p variants={reveal} custom={2} className="hero-lede">OrbitWorks helps businesses appear as direct answers and cited sources inside AI-generated responses. No long-term contracts. Transparent reporting.</motion.p>
           <motion.div variants={reveal} custom={3} className="hero-actions"><a className="button primary" href="https://scan.orb-itworks.com/scan" target="_blank" rel="noreferrer">Get Free AEO and GEO Audit <span>↗</span></a><a className="button outline" href={BRAND.calendly} target="_blank" rel="noreferrer">Book a Strategy Call</a></motion.div>
-          <motion.div variants={reveal} custom={4} className="hero-meta"><span>Free audit</span><span>Cited in ChatGPT, Gemini, Perplexity</span><span>No long term contracts</span><span>US based team</span></motion.div>
+          <motion.div variants={reveal} custom={4} className="hero-meta"><span>Free audit</span><span>Cited in ChatGPT, Gemini, Perplexity</span><span>No long-term contracts</span><span>US-based team</span></motion.div>
         </motion.div>
         <motion.div className="hero-visual" style={{ y }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35, duration: 0.8 }}>
           <AnswerWindow />

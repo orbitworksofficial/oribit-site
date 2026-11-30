@@ -112,7 +112,6 @@ export default function Home() {
                 </span>
                 <span className="orbit-intro__name">
                   AEO and GEO
-                  <span className="orbit-intro__badge">Coming soon</span>
                 </span>
                 <span className="orbit-intro__arrow" aria-hidden="true">↗</span>
               </Link>
