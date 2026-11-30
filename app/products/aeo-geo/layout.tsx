@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 import { metadataFromDb } from "@/lib/page-seo";
 import { ogImageFor } from "@/lib/seo";
@@ -17,9 +17,23 @@ import "../../aeo.css";
  * Inter and JetBrains Mono are loaded through next/font and published as
  * scoped CSS variables rather than being set globally: the rest of the site
  * runs on Outfit, and this page must not change that.
+ *
+ * Both are self-hosted (Latin variable files, OFL-1.1, from @fontsource-variable)
+ * rather than pulled through next/font/google, which downloads at build time and
+ * broke the Hostinger deploy when the build server could not reach Google Fonts.
  */
-const inter = Inter({ subsets: ["latin"], variable: "--font-aeo-sans", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-aeo-mono", display: "swap" });
+const inter = localFont({
+  src: [{ path: "../../../public/theme/fonts/Inter-Variable.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-aeo-sans",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
+const mono = localFont({
+  src: [{ path: "../../../public/theme/fonts/JetBrainsMono-Variable.woff2", weight: "100 800", style: "normal" }],
+  variable: "--font-aeo-mono",
+  display: "swap",
+  fallback: ["ui-monospace", "monospace"],
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   /**

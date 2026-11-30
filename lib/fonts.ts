@@ -1,5 +1,4 @@
 import localFont from "next/font/local";
-import { Outfit } from "next/font/google";
 
 /**
  * Vivacity-inspired type (restyle layer — see app/vivacity.css).
@@ -11,10 +10,17 @@ import { Outfit } from "next/font/google";
  *
  * To undo the restyle, revert this file (PP Mori below reclaims --font-sans) and
  * app/vivacity.css.
+ *
+ * Self-hosted rather than loaded through next/font/google. The Google loader
+ * downloads the font at BUILD time, and Hostinger's build server could not
+ * reach fonts.googleapis.com (deploy of dd945a5 failed with "next/font/google
+ * queries have exactly one entry"). A local file makes the build independent of
+ * the network. Same face: the Outfit variable font (OFL-1.1, from
+ * @fontsource-variable/outfit 5.3.0), Latin subset, one file covering every
+ * weight from 100 to 900.
  */
-export const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+export const outfit = localFont({
+  src: [{ path: "../public/theme/fonts/Outfit-Variable.woff2", weight: "100 900", style: "normal" }],
   display: "swap",
   variable: "--font-sans",
   fallback: ["sans-serif"],
