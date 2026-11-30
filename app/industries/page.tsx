@@ -37,7 +37,7 @@ const ADVANTAGE = [
   },
   {
     title: "We Bridge the Gap Between IT and Operations",
-    body: "Our teams don't just talk to your CTO. They talk to your operations managers, your marketing directors, and your frontline staff. Because the best IT Solutions USA are the ones that actually improve daily work.",
+    body: "Our teams don't just talk to your CTO. They talk to your operations managers, your marketing directors, and your frontline staff. Because the best IT solutions are the ones that actually improve daily work.",
   },
   {
     title: "We Bring Cross-Industry Insight",
@@ -45,7 +45,7 @@ const ADVANTAGE = [
   },
   {
     title: "We're Built for the Long Haul",
-    body: "We don't build solutions that break when your business grows. Our IT Solutions USA are engineered to scale, adapt, and evolve alongside your industry's changing landscape.",
+    body: "We don't build solutions that break when your business grows. Our solutions are engineered to scale, adapt, and evolve alongside your industry's changing landscape.",
   },
 ];
 
@@ -56,9 +56,9 @@ export default function Industries() {
         chip="14+ verticals, one delivery team"
         icon="industries"
         title="Tailored IT solutions US businesses trust across every industry"
-        lead="OrbitWorks delivers specialized IT Solutions USA companies rely on to solve industry-specific challenges, without the generic playbooks."
+        lead="OrbitWorks delivers specialized IT solutions that US companies rely on to solve industry-specific challenges, without the generic playbooks."
         ctas={[
-          { label: "Book a Discovery Call", href: "/contact" },
+          { label: "Book a Free Discovery Call", href: "/contact" },
           { label: "View Our Industry Expertise", href: "#spotlights", ghost: true },
         ]}
         proof={["Domain-deep teams", "Compliance-first design", "Built to scale"]}
@@ -81,7 +81,7 @@ export default function Industries() {
           approach doesn&rsquo;t just waste money. It creates more problems than it solves.
         </p>
         <p className="small tabletbodyxs wp-block-paragraph">
-          OrbitWorks takes a different path. Our IT Solutions USA framework is built around
+          OrbitWorks takes a different path. Our framework is built around
           vertical-specific intelligence. We don&rsquo;t just ask about your tech stack. We ask about
           your regulatory environment, your supply chain, your customer journey, and your competitive
           pressures. Then we design solutions that fit your world, not ours.
@@ -105,7 +105,7 @@ export default function Industries() {
       >
         <span className="orbit-eyebrow">Industry spotlights</span>
         <h2 className="orbit-section-head">
-          Industry-Specific IT Solutions USA Companies Are Already Using
+          Industry-Specific IT Solutions US Companies Are Already Using
         </h2>
         {/* `shorten-70` capped this at 70% while the spotlight grid below runs
           * the full width, which left a dead band down the right-hand side.
@@ -113,8 +113,8 @@ export default function Industries() {
           * column of nothing beside it. */}
         <p className="has-text-align-left large large-intro wp-block-paragraph orbit-lead-wide">
           Here&rsquo;s how we apply our core capabilities (AI, cloud, marketing, and talent) to real
-          industries with real challenges. These aren&rsquo;t hypotheticals. This is what our IT
-          Solutions USA expertise looks like in action.
+          industries with real challenges. These aren&rsquo;t hypotheticals. This is what our
+          expertise looks like in action.
         </p>
 
         <ul className="orbit-spotlights">
@@ -144,7 +144,7 @@ export default function Industries() {
         </div>
         <div className="orbit-sec__body">
         <p className="large large-intro wp-block-paragraph">
-          We&rsquo;ve delivered our IT Solutions USA approach to clients across these industries. No
+          We&rsquo;ve delivered our approach to clients across these industries. No
           matter your niche, we bring the technical firepower and business acumen to move the needle.
         </p>
         <ul className="orbit-list">
@@ -166,12 +166,12 @@ export default function Industries() {
         <div className="orbit-sec__head">
           <span className="orbit-eyebrow">Why OrbitWorks for your industry</span>
           <h2 className="orbit-section-head">
-            The IT Solutions USA Advantage: Tailored to Your Vertical
+            The OrbitWorks Advantage: Tailored to Your Vertical
           </h2>
         </div>
         <div className="orbit-sec__body">
         <p className="large large-intro wp-block-paragraph">
-          We&rsquo;re proud to be a trusted provider of IT Solutions USA for businesses across the
+          We&rsquo;re proud to be a trusted IT partner for businesses across the
           spectrum. But what makes us the right fit for your specific industry?
         </p>
         <ul className="orbit-list orbit-list--check">
@@ -194,7 +194,7 @@ export default function Industries() {
         data-transition-include="through"
       >
         <h2 className="wp-block-heading book">
-          Ready to See How Our IT Solutions USA Expertise Applies to You?
+          Ready to See How Our Expertise Applies to You?
         </h2>
         <p className="has-text-align-center small wp-block-paragraph">
           Stop settling for one-size-fits-all technology. Let&rsquo;s have a conversation about your
@@ -203,7 +203,7 @@ export default function Industries() {
         </p>
         <p className="orbit-cta-row orbit-cta-row--center">
           <Link href="/contact" className="orbit-btn">
-            Book a Discovery Call
+            Book a Free Discovery Call
           </Link>
           <Link href="/contact" className="orbit-btn orbit-btn--ghost">
             Contact Our Industry Experts

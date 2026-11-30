@@ -72,7 +72,7 @@ export const PRIVACY: LegalDoc = {
           items: [
             "Lead data from advertising platforms (Google, Meta, LinkedIn)",
             "CRM-enriched contact data from business data providers",
-            "Analytics and behavioural data from integrated marketing platforms",
+            "Analytics and behavioral data from integrated marketing platforms",
           ],
         },
       ],
@@ -85,13 +85,13 @@ export const PRIVACY: LegalDoc = {
         {
           type: "list",
           items: [
-            "To respond to enquiries, book discovery calls, and deliver our services",
+            "To respond to inquiries, book discovery calls, and deliver our services",
             "To send you the results of your free AI Business Audit or Marketing Assessment",
             "To process payments and manage client accounts and contracts",
             "To send service updates, invoices, and operational communications",
             "To send marketing communications where you have provided consent",
-            "To run and optimise paid advertising campaigns on Google, Meta, and LinkedIn",
-            "To analyse website traffic and improve our website and user experience",
+            "To run and optimize paid advertising campaigns on Google, Meta, and LinkedIn",
+            "To analyze website traffic and improve our website and user experience",
             "To comply with legal obligations and enforce our terms of service",
             "To protect against fraud, unauthorized access, and abuse",
           ],
@@ -110,7 +110,7 @@ export const PRIVACY: LegalDoc = {
           type: "list",
           items: [
             "Essential Cookies: Required for the website to function. Cannot be disabled.",
-            "Analytics Cookies: Google Analytics 4 (GA4) to track visitor behaviour and traffic sources.",
+            "Analytics Cookies: Google Analytics 4 (GA4) to track visitor behavior and traffic sources.",
             "Advertising Pixels: Meta Pixel, Google Tag Manager, LinkedIn Insight Tag to measure ad performance and enable remarketing.",
             "Preference Cookies: To remember your settings and choices.",
             "Conversions API (CAPI): Server-side event tracking for Meta advertising compliance.",
@@ -198,7 +198,7 @@ export const PRIVACY: LegalDoc = {
           items: [
             "Client contact and contract data: Retained for 7 years after contract termination for legal and tax compliance.",
             "Website analytics data: Retained for 26 months in Google Analytics 4.",
-            "Marketing and enquiry data: Retained for 2 years from last interaction.",
+            "Marketing and inquiry data: Retained for 2 years from last interaction.",
             "Payment records: Retained for 7 years as required by US tax law.",
           ],
         },
@@ -210,7 +210,7 @@ export const PRIVACY: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "We implement reasonable technical and organisational security measures to protect your personal information against unauthorised access, disclosure, alteration, or destruction. These measures include SSL/TLS encryption on all data transmitted through our website, restricted access controls, and secure hosting infrastructure. No method of transmission over the internet is 100% secure. We cannot guarantee absolute security but commit to promptly notifying affected individuals in the event of a confirmed data breach as required by applicable law.",
+          text: "We implement reasonable technical and organizational security measures to protect your personal information against unauthorized access, disclosure, alteration, or destruction. These measures include SSL/TLS encryption on all data transmitted through our website, restricted access controls, and secure hosting infrastructure. No method of transmission over the internet is 100% secure. We cannot guarantee absolute security but commit to promptly notifying affected individuals in the event of a confirmed data breach as required by applicable law.",
         },
       ],
     },
@@ -296,7 +296,7 @@ export const TERMS: LegalDoc = {
       blocks: [
         {
           type: "callout",
-          text: "All Orbit Works service packages require a minimum contract term of 6 (six) months from the start date. This minimum term applies to monthly retainer services across all tiers (Starter, Growth, and Scale). The minimum term is required to ensure sufficient time to build, optimise, and demonstrate measurable results from the systems and campaigns we deliver.",
+          text: "All Orbit Works service packages require a minimum contract term of 6 (six) months from the start date. This minimum term applies to monthly retainer services across all tiers (Starter, Growth, and Scale). The minimum term is required to ensure sufficient time to build, optimize, and demonstrate measurable results from the systems and campaigns we deliver.",
         },
         {
           type: "p",
@@ -314,7 +314,7 @@ export const TERMS: LegalDoc = {
         },
         {
           type: "p",
-          text: "Clients receive a limited, non-exclusive licence to use the systems and outputs during the active service period. Upon termination of the engagement, the licence terminates and Orbit Works systems must not be continued to be used without a new agreement.",
+          text: "Clients receive a limited, non-exclusive license to use the systems and outputs during the active service period. Upon termination of the engagement, the license terminates and Orbit Works systems must not be continued to be used without a new agreement.",
         },
         {
           type: "callout",
@@ -336,7 +336,7 @@ export const TERMS: LegalDoc = {
         },
         {
           type: "p",
-          text: "Digital marketing and AI system performance is subject to numerous external variables including market conditions, platform algorithm changes, audience behaviour, client responsiveness, and competitive landscape. Orbit Works will provide transparent monthly reporting and continuously optimise strategies to improve outcomes.",
+          text: "Digital marketing and AI system performance is subject to numerous external variables including market conditions, platform algorithm changes, audience behavior, client responsiveness, and competitive landscape. Orbit Works will provide transparent monthly reporting and continuously optimize strategies to improve outcomes.",
         },
       ],
     },

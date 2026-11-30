@@ -23,8 +23,7 @@ export default function ContactFooter() {
       <div className="contact-footer__inner">
         <h3 className="book">
           Every orbit
-          <br />
-          begins with a conversation.
+          <br /> begins with a conversation.
         </h3>
         <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
       </div>

@@ -136,10 +136,10 @@ export const PILLARS: Pillar[] = [
     summary:
       "Drive growth with performance marketing, SEO, and conversion-focused campaigns designed for measurable ROI.",
     points: [
-      "Search engine optimisation (SEO)",
+      "Search engine optimization (SEO)",
       "Performance & paid media",
       "Content marketing",
-      "Conversion rate optimisation",
+      "Conversion rate optimization",
     ],
     image: "/media/2024/05/marketing.jpg",
   },
@@ -294,7 +294,7 @@ export const SERVICES: Service[] = [
     summary:
       "Demand that compounds. Search, social and paid working off one strategy and one set of numbers.",
     points: [
-      "Search engine optimisation (SEO)",
+      "Search engine optimization (SEO)",
       "Social media marketing (SMM)",
       "Pay-per-click (PPC)",
       "Online reputation management (ORM)",
@@ -332,14 +332,14 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "cloud-modernisation",
-    title: "Cloud migration & modernisation",
+    title: "Cloud migration & modernization",
     summary:
       "Move without the outage. Migration, automation and the pipelines to keep it moving after.",
     points: [
       "Cloud migration strategy",
       "DevOps & CI/CD enablement",
       "Cloud automation & IaC",
-      "Monitoring & optimisation",
+      "Monitoring & optimization",
       "IaaS/PaaS, storage & disaster recovery",
     ],
     image: "/media/2024/05/cloud.jpg",
@@ -363,7 +363,7 @@ export const SERVICES: Service[] = [
     points: [
       "MVP development",
       "Custom software & SaaS",
-      "Software modernisation",
+      "Software modernization",
       "Full team model",
     ],
     image: "/media/2024/05/product.jpg",
@@ -389,7 +389,7 @@ export const SERVICES: Service[] = [
       "Sales pipeline automation",
       "Workflow integrations",
       "Reporting dashboards",
-      "Lead lifecycle optimisation",
+      "Lead lifecycle optimization",
     ],
   },
   {
@@ -433,7 +433,7 @@ export const SERVICES: Service[] = [
     points: [
       "Content updates",
       "Security monitoring",
-      "Performance optimisation",
+      "Performance optimization",
       "Backup and restoration",
       "Troubleshooting",
       "SEO maintenance",
@@ -442,13 +442,13 @@ export const SERVICES: Service[] = [
 ];
 
 export const INDUSTRIES = [
-  { name: "Manufacturing", note: "Operations visibility and the systems under it." },
+  { name: "Manufacturing & Industrial", note: "Operations visibility and the systems under it." },
   { name: "Healthcare & Life Sciences", note: "Patient-facing digital that clears compliance." },
-  { name: "Transport & Logistics", note: "Tracking, routing and integration." },
-  { name: "Professional Services", note: "Pipeline, proposals and authority content." },
+  { name: "Transportation & Logistics", note: "Tracking, routing and integration." },
+  { name: "Professional Services & Consulting", note: "Pipeline, proposals and authority content." },
   { name: "SaaS & Technology", note: "Product engineering, onboarding and retention." },
   { name: "Real Estate", note: "Listings, portals and the CRM behind them." },
-  { name: "Education & EdTech", note: "Learning platforms and enrolment journeys." },
+  { name: "Education & EdTech", note: "Learning platforms and enrollment journeys." },
   {
     name: "Financial Services & Fintech",
     note: "Secure workflows and reporting that stands up to audit.",
@@ -465,7 +465,7 @@ export const INDUSTRIES = [
 export const INDUSTRY_SPOTLIGHTS = [
   {
     name: "Healthcare & Life Sciences",
-    body: "Healthcare runs on data, but it's drowning in silos. Providers struggle with interoperability, patient engagement, and administrative overhead. We deliver IT Solutions USA that unify electronic health records, automate prior authorizations using NLP, and build HIPAA-compliant patient portals that actually get used.",
+    body: "Healthcare runs on data, but it's drowning in silos. Providers struggle with interoperability, patient engagement, and administrative overhead. We deliver systems that unify electronic health records, automate prior authorizations using NLP, and build HIPAA-compliant patient portals that actually get used.",
     points: [
       "AI-powered clinical decision support",
       "Secure cloud migrations for sensitive patient data",
@@ -475,7 +475,7 @@ export const INDUSTRY_SPOTLIGHTS = [
   },
   {
     name: "Manufacturing & Industrial",
-    body: "Margins are thin. Downtime is expensive. Quality control is non-negotiable. Our IT Solutions USA for manufacturing focus on predictive maintenance, supply chain visibility, and shop-floor automation.",
+    body: "Margins are thin. Downtime is expensive. Quality control is non-negotiable. Our manufacturing work focuses on predictive maintenance, supply chain visibility, and shop-floor automation.",
     points: [
       "Computer vision for real-time defect detection",
       "IoT sensor integration for equipment monitoring",
@@ -485,7 +485,7 @@ export const INDUSTRY_SPOTLIGHTS = [
   },
   {
     name: "Financial Services & Fintech",
-    body: "Security, speed, and trust are everything. Banks, insurers, and fintech startups need IT Solutions USA that can handle massive transaction volumes while staying ahead of evolving threats.",
+    body: "Security, speed, and trust are everything. Banks, insurers, and fintech startups need IT systems that can handle massive transaction volumes while staying ahead of evolving threats.",
     points: [
       "Fraud detection using behavioral analytics",
       "Automated KYC and AML compliance workflows",
@@ -495,7 +495,7 @@ export const INDUSTRY_SPOTLIGHTS = [
   },
   {
     name: "Transportation & Logistics",
-    body: "Supply chains are more fragile than ever. Visibility and agility separate the winners from the rest. We deliver IT Solutions USA that optimize routing, track shipments in real time, and reduce fuel costs.",
+    body: "Supply chains are more fragile than ever. Visibility and agility separate the winners from the rest. We deliver systems that optimize routing, track shipments in real time, and reduce fuel costs.",
     points: [
       "AI-driven route optimization",
       "Warehouse automation and robotics integration",
@@ -505,7 +505,7 @@ export const INDUSTRY_SPOTLIGHTS = [
   },
   {
     name: "SaaS & Technology",
-    body: "Hyper-growth requires hyper-scalable infrastructure. Tech companies need IT Solutions USA that can handle millions of users without breaking the bank or the user experience.",
+    body: "Hyper-growth requires hyper-scalable infrastructure. Tech companies need infrastructure that can handle millions of users without breaking the bank or the user experience.",
     points: [
       "Cloud-native architecture and microservices",
       "CI/CD pipeline automation",
@@ -515,7 +515,7 @@ export const INDUSTRY_SPOTLIGHTS = [
   },
   {
     name: "Professional Services & Consulting",
-    body: "Time is literally money. Law firms, accounting practices, and consultancies need IT Solutions USA that streamline client onboarding, document management, and collaboration.",
+    body: "Time is literally money. Law firms, accounting practices, and consultancies need systems that streamline client onboarding, document management, and collaboration.",
     points: [
       "Secure client portals and document exchange",
       "Automated time tracking and invoicing",
@@ -589,14 +589,14 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Unified Risk Solutions LLC	Working with OrbitWorks was a seamless experience from start to finish. They took the time to understand our business and delivered a custom solution that aligned perfectly with our goals and continues to add value every day.",
+      "Working with OrbitWorks was a seamless experience from start to finish. They took the time to understand our business and delivered a custom solution that aligned perfectly with our goals and continues to add value every day.",
     client: "Unified Risk Solutions LLC",
     sector: "Professional services",
-    logo: "/brand/clients/unified risk.png",
+    logo: "/brand/clients/unified-risk-solutions.png",
   },
   {
     quote:
-      "Gravity BPO LLC	OrbitWorks transformed the way we manage our operations with a CRM built around our business. Professional team, smooth implementation, and results we noticed immediately.",
+      "OrbitWorks transformed the way we manage our operations with a CRM built around our business. Professional team, smooth implementation, and results we noticed immediately.",
     client: "Gravity BPO LLC",
     sector: "Professional services",
     logo: "/brand/clients/gravity.png",
@@ -606,7 +606,7 @@ export const TESTIMONIALS: Testimonial[] = [
       "Working with OrbitWorks was a seamless experience. They built a website that reflects our brand and implemented AI automation that saves our team valuable time every day.",
     client: "SIRIUS Solutions Global",
     sector: "Professional services",
-    logo: "/brand/clients/sirus.png",
+    logo: "/brand/clients/sirius-solutions-global.png",
   },
 ];
 
@@ -627,7 +627,7 @@ export const TEAM: TeamMember[] = [
   { name: "Muhammad Haider", role: "CEO", photo: "/brand/team/haider.jpeg" },
   { name: "Muhammad Anis", role: "CFO", photo: "/brand/team/anis.jpeg" },
   { name: "Muhammad Usman", role: "Data Analyst", photo: "/brand/team/usama.jpeg" },
-    { name: "Kainat Fazal", role: "Sr Seo Expert", photo: "/brand/team/kainat.jpeg" },
+    { name: "Kainat Fazal", role: "SEO Expert", photo: "/brand/team/kainat.jpeg" },
 
   {
     name: "Kashif Rehman",
@@ -696,24 +696,24 @@ export const PRODUCTS = [
 /** Case studies are drawn from the testimonial set — same engagements. */
 export const CASE_STUDIES = [
    {
-    slug: "AB-Travels",
+    slug: "ab-travels",
     client: "AB-Travels",
     title: "A brand, reflected properly",
-    sector: "Vending",
+    sector: "Travel",
     image: "/brand/testimonials/ab.jpeg",
   },
   {
-    slug: "M Maqsood-and-Co",
-    client: "M Maqsood-and-Co",
+    slug: "m-maqsood-and-co",
+    client: "M Maqsood and Co",
     title: "A technical services business, properly online",
     sector: "Technical services",
     image: "/brand/testimonials/maqsodd.jpeg",
   },
   {
-    slug: "Advanzatech",
-    client: "Advanzatech Distribution delivers trusted cybersecurity solutions",
+    slug: "advanzatech",
+    client: "Advanzatech",
     title: "High performance, on and off the page",
-    sector: "Powersports",
+    sector: "Cybersecurity",
     image: "/brand/testimonials/aztech.jpeg",
   },
   {
@@ -733,9 +733,9 @@ export const CASE_STUDIES = [
   {
     slug: "sirius-solutions-global",
     client: "SIRIUS Solutions Global",
-    title: "Menu, ordering and mobile in one flow",
-    sector: "Hospitality",
-    image: "/brand/testimonials/sirus.jpeg",
+    title: "A new website, with AI automation behind it",
+    sector: "Professional services",
+    image: "/brand/testimonials/sirius-solutions-global.jpeg",
   }
  ,
 ];
@@ -763,6 +763,17 @@ export const RESOURCES = [
   },
 ];
 
+/**
+ * The byline and bio shown on every blog post.
+ *
+ * One shared author rather than the dashboard user who happened to press
+ * Publish: the bio describes the team, so the name above it has to match.
+ */
+export const EDITORIAL_AUTHOR = {
+  name: "OrbitWorks Editorial Team",
+  bio: "The OrbitWorks Editorial Team specializes in creating insightful content on AI automation, software development, IT solutions, digital transformation, and digital marketing. With a focus on industry trends, practical strategies, and technology-driven business growth, the team shares actionable insights to help businesses make informed decisions and stay competitive in the evolving digital landscape.",
+};
+
 export type Post = {
   slug: string;
   title: string;
@@ -784,7 +795,7 @@ export const BLOGS: Post[] = [
     date: "2026-06-18",
     kind: "Digital marketing",
     excerpt: "Why the ranking you buy disappears and the one you earn does not.",
-    author: "OrbitWorks",
+    author: EDITORIAL_AUTHOR.name,
     readingMinutes: 4,
     image: "/blogs/seo-that-compounds.png",
     body: [
@@ -796,7 +807,7 @@ export const BLOGS: Post[] = [
       "Before we propose spend, we look at four things: what the site is technically able to say about itself, what it actually says, who else says it, and whether the thing being said is true. In that order. Most engagements stall on the fourth.",
       "The uncomfortable finding is usually that the content is fine and the proposition isn’t. No amount of internal linking fixes a page that has nothing to tell anyone.",
       "## Where it goes wrong",
-      "Teams optimise for the report rather than the reader. Rankings go up, sessions go up, and the pipeline does not move, because the traffic arriving was never going to buy anything. If your reporting cannot connect a keyword to a conversation with a human, it is measuring weather, not climate.",
+      "Teams optimize for the report rather than the reader. Rankings go up, sessions go up, and the pipeline does not move, because the traffic arriving was never going to buy anything. If your reporting cannot connect a keyword to a conversation with a human, it is measuring weather, not climate.",
       "Start with the questions your best customers asked before they signed. Answer those properly. The rankings are a side effect.",
     ],
   },
@@ -806,7 +817,7 @@ export const BLOGS: Post[] = [
     date: "2026-05-27",
     kind: "Digital marketing",
     excerpt: "Most paid budgets fail on the landing page, not the bid.",
-    author: "OrbitWorks",
+    author: EDITORIAL_AUTHOR.name,
     readingMinutes: 3,
     image: "/blogs/ppc-without-the-leak.png",
     body: [
@@ -815,7 +826,7 @@ export const BLOGS: Post[] = [
       "A click is a promise. The ad makes it and the landing page either keeps it or doesn’t. If the ad says one thing and the page opens on a different one, the visitor leaves, and you were charged either way. Sharpening the bid on a leaking page just buys more expensive water.",
       "We usually find the mismatch in the first six words of the headline. The ad answers a question; the page introduces the company.",
       "## Measure the conversation, not the click",
-      "Optimising to clicks optimises for people who click. Optimising to qualified conversations optimises for revenue. Those are different populations and they respond to different creative. Wire the CRM before you raise the budget, or you will scale the wrong one.",
+      "Optimizing to clicks optimizes for people who click. Optimizing to qualified conversations optimizes for revenue. Those are different populations and they respond to different creative. Wire the CRM before you raise the budget, or you will scale the wrong one.",
       "## A reasonable order of work",
       "Fix the page. Wire the reporting to a human outcome. Cut the keywords that never produced a conversation. Then, and only then, talk about spend. In that order the budget question usually answers itself.",
     ],
@@ -826,7 +837,7 @@ export const BLOGS: Post[] = [
     date: "2026-04-30",
     kind: "AI",
     excerpt: "What changes between the demo and the thing customers touch.",
-    author: "OrbitWorks",
+    author: EDITORIAL_AUTHOR.name,
     readingMinutes: 5,
     image: "/blogs/genai-in-production.png",
     body: [
@@ -847,7 +858,7 @@ export const BLOGS: Post[] = [
     date: "2026-03-19",
     kind: "Cloud",
     excerpt: "Sequencing a migration so the business never notices.",
-    author: "OrbitWorks",
+    author: EDITORIAL_AUTHOR.name,
     readingMinutes: 4,
     image: "/blogs/migrating-without-downtime.png",
     body: [

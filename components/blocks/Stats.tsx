@@ -13,12 +13,21 @@ import { STATS } from "@/lib/content";
 const DURATION = 1500;
 
 function useCountUp(target: number, run: boolean) {
-  const [value, setValue] = useState(0);
+  /**
+   * Starts at the real number, not 0. The server HTML is what crawlers, AI
+   * assistants and no-JS readers get, and it used to say "0" for every stat.
+   * Once hydrated, the count is reset to 0 out of view and animated up when
+   * the band scrolls in, so visitors still see the count-up.
+   */
+  const [value, setValue] = useState(target);
 
   useEffect(() => {
-    if (!run) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setValue(target);
+      return;
+    }
+    if (!run) {
+      setValue(0);
       return;
     }
 

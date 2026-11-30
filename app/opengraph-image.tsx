@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { OG_MARK_DATA_URI } from "@/lib/og-mark";
 
-export const alt = "Orbit Works: AI automation and IT services";
+export const alt = "OrbitWorks: AI automation and IT services";
 /**
  * SQUARE, deliberately.
  *
@@ -49,7 +49,7 @@ export default function OpengraphImage() {
             letterSpacing: "-3px",
           }}
         >
-          Orbit Works
+          OrbitWorks
         </div>
 
         <div style={{ display: "flex", alignItems: "center", marginTop: 36 }}>

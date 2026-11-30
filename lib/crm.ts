@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * Forwards website enquiries to the Orbit Works CRM.
+ * Forwards website enquiries to the OrbitWorks CRM.
  *
  * The enquiry is stored in Mongo first and this runs afterwards, for the same
  * reason the notification email does: the database row is the record, and the

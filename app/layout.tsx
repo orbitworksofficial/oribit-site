@@ -54,9 +54,9 @@ import CookieBanner from "@/components/layout/CookieBanner";
  * TODO: metadataBase must point at the real production origin before launch —
  * OG/twitter image URLs resolve against it.
  */
-const HOME_TITLE = "AI Automation & IT Services Company in USA | Orbit Works";
+const HOME_TITLE = "AI Automation & IT Services Company in USA | OrbitWorks";
 const HOME_DESC =
-  "Orbit Works delivers AI automation, digital marketing, cloud solutions, and IT talent for US businesses ready to scale. Start with a free discovery call.";
+  "OrbitWorks delivers AI automation, digital marketing, cloud solutions, and IT talent for US businesses ready to scale. Start with a free discovery call.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -65,21 +65,13 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: HOME_DESC,
-  keywords: [
-    "AI Automation and IT Services USA",
-    "IT services company USA",
-    "AI automation",
-    "cloud solutions",
-    "digital marketing",
-    "staff augmentation",
-  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     // og:url was the one Open Graph tag the SEO audit flagged as missing.
     url: SITE_URL,
     locale: "en_US",
-    siteName: "Orbit Works",
+    siteName: "OrbitWorks",
     title: HOME_TITLE,
     description: HOME_DESC,
   },

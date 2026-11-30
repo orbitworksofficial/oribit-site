@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { CONSENT_KEY, grantAnalyticsConsent, hasAnalyticsConsent } from "@/lib/consent";
+import {
+  CONSENT_DECLINED,
+  CONSENT_KEY,
+  grantAnalyticsConsent,
+  hasAnalyticsConsent,
+  hasDeclinedConsent,
+} from "@/lib/consent";
 
 /**
  * Port of modules/cookie-banner.
@@ -26,6 +32,8 @@ export default function CookieBanner() {
       grantAnalyticsConsent();
       return;
     }
+    // Declined on an earlier visit: stay hidden and leave analytics denied.
+    if (hasDeclinedConsent()) return;
 
     const t = window.setTimeout(
       () => document.documentElement.classList.add("cookie"),
@@ -34,7 +42,8 @@ export default function CookieBanner() {
     return () => clearTimeout(t);
   }, []);
 
-  const accept = () => {
+  /** Slide the banner out. Shared by Accept and Decline. */
+  const hideBanner = () => {
     const html = document.documentElement;
 
     window.setTimeout(() => {
@@ -42,6 +51,24 @@ export default function CookieBanner() {
       html.classList.remove("cookie");
     }, 1000);
     window.setTimeout(() => html.classList.remove("cookie-animate"), 2000);
+  };
+
+  /**
+   * Decline: hide the banner and remember the choice, without granting
+   * anything. Consent Mode stays at the denied defaults from Analytics.tsx,
+   * and tags gated on the consent_granted event never fire.
+   */
+  const decline = () => {
+    hideBanner();
+    try {
+      localStorage.setItem(CONSENT_KEY, CONSENT_DECLINED);
+    } catch {
+      /* no-op: the banner will simply ask again next visit */
+    }
+  };
+
+  const accept = () => {
+    hideBanner();
 
     // Consent is now genuinely given — let GA store its cookie, which is what
     // turns modelled pageviews into exact user and session counts.
@@ -69,9 +96,14 @@ export default function CookieBanner() {
             <Link href="/legal">Learn more here</Link>.
           </small>
         </p>
-        <button data-action="hide-banner" className="cta" onClick={accept} type="button">
-          Accept
-        </button>
+        <span className="orbit-cookie__actions">
+          <button className="cta cta--ghost" onClick={decline} type="button">
+            Decline
+          </button>
+          <button data-action="hide-banner" className="cta" onClick={accept} type="button">
+            Accept
+          </button>
+        </span>
       </div>
     </div>
   );

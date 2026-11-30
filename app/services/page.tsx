@@ -25,7 +25,7 @@ export default function Services() {
         title={SERVICES_HUB.heading}
         lead={SERVICES_HUB.sub}
         ctas={[
-          { label: "Book a Discovery Call", href: "/contact" },
+          { label: "Book a Free Discovery Call", href: "/contact" },
           { label: "Browse all services", href: "#ai-automation", ghost: true },
         ]}
         proof={["One delivery team", "Fixed scope, clear pricing", "Handover you can maintain"]}

@@ -60,7 +60,7 @@ export default function About() {
         title="We don't just build tech. We build momentum."
         lead="OrbitWorks is an AI automation and IT services company in USA built for one reason: to make technology a growth engine, not a management headache."
         ctas={[
-          { label: "Book a Discovery Call", href: "/contact" },
+          { label: "Book a Free Discovery Call", href: "/contact" },
           { label: "Explore Our Services", href: "/services", ghost: true },
         ]}
         proof={["No fluff, no hype", "Measurable ROI", "Radical transparency"]}
@@ -221,7 +221,7 @@ export default function About() {
         </p>
         <p className="orbit-cta-row orbit-cta-row--center">
           <Link href="/contact" className="orbit-btn">
-            Book a Discovery Call
+            Book a Free Discovery Call
           </Link>
           <Link href="/contact" className="orbit-btn orbit-btn--ghost">
             Contact Us

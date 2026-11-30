@@ -64,7 +64,7 @@ export default function NewsletterForm() {
 
   return (
     <div className="hs-form salesflare-form">
-      <h4>Sign up for latest news &amp; insights</h4>
+      <h4>Sign Up for the Latest News &amp; Insights</h4>
 
       <form className={formClass} onSubmit={onSubmit} data-salesflare-form>
         <input type="email" name="email" placeholder="Enter your email" required />

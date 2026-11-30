@@ -18,7 +18,7 @@ import { logoutAction } from "./actions";
  * `noindex` matters: an indexed admin login is free reconnaissance.
  */
 export const metadata: Metadata = {
-  title: "Admin | Orbit Works",
+  title: "Admin | OrbitWorks",
   robots: { index: false, follow: false },
 };
 
@@ -141,11 +141,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="adm">
       <aside className="adm__side">
-        <Link href="/admin" className="adm__brand" aria-label="Orbit Works admin">
+        <Link href="/admin" className="adm__brand" aria-label="OrbitWorks admin">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/orbitworks-full-light.png"
-            alt="Orbit Works"
+            alt="OrbitWorks"
             width={1259}
             height={248}
           />

@@ -29,17 +29,17 @@ export async function generateMetadata(): Promise<Metadata> {
    * override behaviour without inheriting the 404 defaults.
    */
   return metadataFromDb("/products/aeo-geo", {
-    title: "AEO and GEO Services | Get Cited Inside AI Answers | Orbit Works",
+    title: "AEO and GEO Services | Get Cited Inside AI Answers | OrbitWorks",
     description:
-      "Orbit Works helps businesses appear as direct answers and cited sources inside ChatGPT, Gemini, Perplexity and Google AI Overviews. Free audit, no long-term contracts.",
+      "OrbitWorks helps businesses appear as direct answers and cited sources inside ChatGPT, Gemini, Perplexity and Google AI Overviews. Free audit, no long-term contracts.",
     alternates: { canonical: `${SITE_URL}/products/aeo-geo` },
     openGraph: {
       type: "website",
       url: `${SITE_URL}/products/aeo-geo`,
-      siteName: "Orbit Works",
+      siteName: "OrbitWorks",
       title: "AEO and GEO Services | Get Cited Inside AI Answers",
       description:
-        "Get your brand cited inside ChatGPT, Gemini and Perplexity. Free AEO + GEO audit from Orbit Works.",
+        "Get your brand cited inside ChatGPT, Gemini and Perplexity. Free AEO + GEO audit from OrbitWorks.",
       /**
        * Set here rather than inherited: this route builds its metadata from
        * its own base object instead of pageMetadata, so the ROUTE_OG map in
@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "AEO and GEO Services | Get Cited Inside AI Answers",
       description:
-        "Get your brand cited inside ChatGPT, Gemini and Perplexity. Free AEO + GEO audit from Orbit Works.",
+        "Get your brand cited inside ChatGPT, Gemini and Perplexity. Free AEO + GEO audit from OrbitWorks.",
       images: [ogImageFor("/products/aeo-geo").image.url],
     },
   });

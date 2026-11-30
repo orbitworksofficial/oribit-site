@@ -10,7 +10,7 @@
  *   services         the services index treatment
  *   contact-template the contact treatment
  *
- * `nav` is the header colour modifier: white over a dark hero, black over a
+ * `nav` is the header color modifier: white over a dark hero, black over a
  * light page. It is a separate axis from the body class — the theme's own
  * /services page is nav-black in body yet renders `header` with no modifier,
  * which is why this is data rather than derived.
@@ -33,24 +33,24 @@ export const ROUTES: Record<string, RouteChrome> = {
     body: `home ${THEME} classic homepage nav-white`,
     nav: "white",
     selected: null,
-    title: "AI Automation & IT Services Company in USA | Orbit Works",
+    title: "AI Automation & IT Services Company in USA | OrbitWorks",
     description:
-      "Orbit Works delivers AI automation, digital marketing, cloud solutions, and IT talent for US businesses ready to scale. Start with a free discovery call.",
+      "OrbitWorks delivers AI automation, digital marketing, cloud solutions, and IT talent for US businesses ready to scale. Start with a free discovery call.",
     hero: true,
   },
   "/about": {
     body: `${THEME} classic nav-black`,
     nav: "black",
     selected: "About",
-    title: "About Orbit Works | AI and IT Services Company USA",
+    title: "About OrbitWorks | AI and IT Services Company USA",
     description:
-      "Meet the team behind Orbit Works. We deliver AI automation, digital marketing, and IT infrastructure for US businesses under one unified strategy.",
+      "Meet the team behind OrbitWorks. We deliver AI automation, digital marketing, and IT infrastructure for US businesses under one unified strategy.",
   },
   "/services": {
     body: `${THEME} services page-parent nav-black`,
     nav: "black",
     selected: "Services",
-    title: "IT and AI Services for US Businesses | Orbit Works",
+    title: "IT and AI Services for US Businesses | OrbitWorks",
     description:
       "Explore 13 specialist services across AI automation, digital marketing, cloud infrastructure, and tech talent. One partner for everything your business needs.",
   },
@@ -58,7 +58,7 @@ export const ROUTES: Record<string, RouteChrome> = {
     body: `${THEME} classic nav-black`,
     nav: "black",
     selected: "Products",
-    title: "Vivalex and Vivalid: IT Products in Build | Orbit Works",
+    title: "Vivalex and Vivalid: IT Products in Build | OrbitWorks",
     description: "Vivalex and Vivalid: products in development at OrbitWorks.",
   },
   /**
@@ -71,45 +71,45 @@ export const ROUTES: Record<string, RouteChrome> = {
     body: `${THEME} classic nav-black`,
     nav: "black",
     selected: "Products",
-    title: "AEO + GEO: Be the Answer in AI Search | Orbit Works",
+    title: "AEO + GEO: Be the Answer in AI Search | OrbitWorks",
     description:
-      "60% of searches now end without a click. Orbit Works puts your business inside the answers ChatGPT, Perplexity and Google AI give — cited by name, in 60 days.",
+      "60% of searches now end without a click. OrbitWorks puts your business inside the answers ChatGPT, Perplexity and Google AI give — cited by name, in 60 days.",
   },
   "/industries": {
     body: `${THEME} classic nav-black`,
     nav: "black",
     selected: "Industries",
-    title: "Industries We Serve | Orbit Works IT Solutions USA",
+    title: "Industries We Serve | OrbitWorks",
     description:
-      "Orbit Works serves professional services, real estate, healthcare, e-commerce, SaaS, and more. Tailored AI and IT solutions built for your industry.",
+      "OrbitWorks serves professional services, real estate, healthcare, e-commerce, SaaS, and more. Tailored AI and IT solutions built for your industry.",
   },
   "/case-studies": {
     body: `${THEME} classic page-parent nav-black`,
     nav: "black",
     selected: "Case Studies",
-    title: "Client Case Studies and Measurable Results | Orbit Works",
+    title: "Client Case Studies | OrbitWorks",
     description: "Selected work, and what it changed.",
   },
   "/resources": {
     body: `${THEME} classic nav-black`,
     nav: "black",
     selected: "Resources",
-    title: "Free IT, Cloud and Marketing Resources | Orbit Works",
+    title: "Free IT, Cloud and Marketing Resources | OrbitWorks",
     description: "Guides, checklists and templates from our delivery teams.",
   },
   "/blogs": {
     body: `${THEME} classic page-parent nav-black`,
     nav: "black",
-    selected: "Blogs",
-    title: "Insights on AI, Cloud and Growth | Orbit Works Blog",
+    selected: "Blog",
+    title: "Insights on AI, Cloud and Growth | OrbitWorks Blog",
     description: "Notes on digital marketing, AI, cloud and software delivery.",
   },
   "/contact": {
     body: `${THEME} contact-template nav-black`,
     nav: "black",
     selected: "Contact",
-    title: "Contact Orbit Works | Book a Free IT Discovery Call",
-    description: "Four offices, one inbox. Tell us what you are trying to move.",
+    title: "Contact OrbitWorks | Book a Free IT Discovery Call",
+    description: "Two offices, one inbox. Tell us what you are trying to move.",
   },
   // Not in the nav; linked from the footer.
   "/write-for-us": {
@@ -133,7 +133,7 @@ export const ROUTES: Record<string, RouteChrome> = {
     nav: "black",
     selected: null,
     title: "Privacy Policy | OrbitWorks",
-    description: "How Orbit Works collects, uses, and protects your information.",
+    description: "How OrbitWorks collects, uses, and protects your information.",
   },
   "/terms": {
     body: `privacy-policy ${THEME} classic nav-black`,
@@ -161,7 +161,7 @@ const FALLBACK: RouteChrome = {
 
 /**
  * Chrome for dynamic children (e.g. /blogs/<slug>). Without this they fall to
- * FALLBACK and render with the error404 body class — no nav colour, wrong
+ * FALLBACK and render with the error404 body class — no nav color, wrong
  * template — which is invisible until you notice the header is missing.
  */
 const SECTION_CHROME: [prefix: string, chrome: RouteChrome][] = [
@@ -170,7 +170,7 @@ const SECTION_CHROME: [prefix: string, chrome: RouteChrome][] = [
     {
       body: `${THEME} classic page-child nav-black`,
       nav: "black",
-      selected: "Blogs",
+      selected: "Blog",
       title: "OrbitWorks",
       description: "",
     },

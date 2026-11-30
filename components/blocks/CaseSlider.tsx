@@ -32,6 +32,7 @@ export type CaseCard = {
 export default function CaseSlider({ cards }: { cards: CaseCard[] }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
+  const escapeRef = useRef<HTMLAnchorElement>(null);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -55,12 +56,10 @@ export default function CaseSlider({ cards }: { cards: CaseCard[] }) {
     const spacer = document.createElement("div");
     spacer.classList.add("spacer");
     spacer.style.height = `${travel}px`;
-    root.appendChild(spacer);
-
-    const escapeAnchor = document.createElement("a");
-    escapeAnchor.classList.add("escapeAnchor");
-    escapeAnchor.id = "escape";
-    root.appendChild(escapeAnchor);
+    // Inserted before the escape anchor so "Continue" still jumps past the
+    // whole runway. The anchor itself is rendered in the markup below: when it
+    // was created here, the server HTML had a #escape link with no target.
+    root.insertBefore(spacer, escapeRef.current);
 
     // Centre the pinned track in the viewport, as q() did.
     const centre = window.innerHeight / 2 - inner.offsetHeight / 2;
@@ -101,7 +100,6 @@ export default function CaseSlider({ cards }: { cards: CaseCard[] }) {
       cancelAnimationFrame(raf);
       clearTimeout(settle);
       spacer.remove();
-      escapeAnchor.remove();
     };
   }, [cards.length]);
 
@@ -155,6 +153,7 @@ export default function CaseSlider({ cards }: { cards: CaseCard[] }) {
           </a>
         </div>
       </div>
+      <a ref={escapeRef} id="escape" className="escapeAnchor" aria-hidden="true" tabIndex={-1} />
     </div>
   );
 }

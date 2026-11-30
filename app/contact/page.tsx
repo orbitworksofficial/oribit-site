@@ -19,12 +19,12 @@ export default function Contact() {
   return (
     <main>
       <PageHero
-        chip="Gambrills & Toronto · one inbox"
+        chip="Maryland & Nova Scotia · one inbox"
         icon="contact"
         title="Tell us what isn't moving"
         lead="A short note about the problem beats a long one about the brief. Send it over and the person who reads it is the person who can help."
         ctas={[
-          { label: "Book a Discovery Call", href: "#contact-form" },
+          { label: "Book a Free Discovery Call", href: "#contact-form" },
           { label: "Email the team", href: "mailto:sales@orb-itworks.com", ghost: true },
         ]}
         proof={["Reply within 1 business day", "No sales script", "Free 15-min discovery"]}

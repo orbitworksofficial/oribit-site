@@ -7,7 +7,7 @@ import { isDbConfigured } from "@/lib/db";
 import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
-  title: "Sign in | Orbit Works Admin",
+  title: "Sign in | OrbitWorks Admin",
   robots: { index: false, follow: false },
 };
 
@@ -22,11 +22,11 @@ export default async function LoginPage() {
         {/* The real brand lockup, not a letter tile. The site paints it as a
           * CSS background on `.logo`; here it is a plain <img> so it can size
           * naturally and carry alt text. */}
-        <Link href="/" className="adm-login__logo" aria-label="Orbit Works home">
+        <Link href="/" className="adm-login__logo" aria-label="OrbitWorks home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/orbitworks-full-light.png"
-            alt="Orbit Works"
+            alt="OrbitWorks"
             width={1259}
             height={248}
           />

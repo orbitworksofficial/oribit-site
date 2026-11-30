@@ -175,7 +175,13 @@ export default function SiteLoader() {
   if (gone) return null;
 
   return (
-    <div className={`orbit-loader${done ? " is-done" : ""}`} role="status" aria-live="polite">
+    /**
+     * aria-hidden, with no "Loading N%" text in the server HTML. That text was
+     * the first thing a crawler or AI assistant read on every page, ahead of
+     * the real content underneath. The overlay is decorative and never traps
+     * anyone (MAX_MS), so nothing is lost for screen readers.
+     */
+    <div className={`orbit-loader${done ? " is-done" : ""}`} aria-hidden="true">
       <div className="orbit-loader__inner">
         <span className="orbit-loader__orbit" aria-hidden="true">
           <i className="orbit-loader__dot" />
@@ -183,7 +189,7 @@ export default function SiteLoader() {
         <img
           className="orbit-loader__logo"
           src="/brand/orbitworks-full-light.png"
-          alt="OrbitWorks"
+          alt=""
           width={220}
           height={40}
         />
@@ -192,11 +198,8 @@ export default function SiteLoader() {
         <span className="orbit-loader__bar" aria-hidden="true">
           <i style={{ width: `${pct}%` }} />
         </span>
-        <span className="orbit-loader__pct" aria-hidden="true">
-          {Math.round(pct)}%
-        </span>
-
-        <span className="orbit-loader__sr">Loading {Math.round(pct)}%</span>
+        {/* Empty until the bar first moves, so the server HTML has no "0%". */}
+        <span className="orbit-loader__pct">{pct > 0 ? `${Math.round(pct)}%` : ""}</span>
       </div>
     </div>
   );

@@ -21,16 +21,36 @@
 
 export const CONSENT_KEY = "cookie-check";
 
+/** Stored under CONSENT_KEY when the visitor declines. Accepting stores "true". */
+export const CONSENT_DECLINED = "declined";
+
+function storedConsent(): string | null {
+  try {
+    return localStorage.getItem(CONSENT_KEY);
+  } catch {
+    // Safari private mode throws on localStorage access.
+    return null;
+  }
+}
+
 /** Whether the visitor has already accepted, on a previous visit or this one. */
 export function hasAnalyticsConsent(): boolean {
   if (typeof document === "undefined") return false;
   if (/__hs_initial_opt_in/.test(document.cookie)) return true;
-  try {
-    return Boolean(localStorage.getItem(CONSENT_KEY));
-  } catch {
-    // Safari private mode throws on localStorage access.
-    return false;
-  }
+  const stored = storedConsent();
+  // Any stored value other than "declined" is an earlier accept; older
+  // visits stored "true", so this keeps them counted as accepted.
+  return Boolean(stored) && stored !== CONSENT_DECLINED;
+}
+
+/**
+ * Whether the visitor already declined. Nothing has to happen in that case:
+ * Analytics.tsx boots with every storage type denied, so declining simply
+ * means never sending the grant.
+ */
+export function hasDeclinedConsent(): boolean {
+  if (typeof document === "undefined") return false;
+  return storedConsent() === CONSENT_DECLINED;
 }
 
 /**

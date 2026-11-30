@@ -21,7 +21,7 @@ export default function Products() {
         lead="Two things we're building for ourselves."
         intro="Client work pays the bills; these are the products we're building on the side of it. Both are pre-launch."
         eyebrow="Our products"
-        image="/media/2024/05/Services-Web3-Design-and-Development.jpg"
+        image="/media/2024/05/products-overview.jpg"
         flip
       />
 

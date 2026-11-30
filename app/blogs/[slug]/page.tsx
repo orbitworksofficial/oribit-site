@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { EDITORIAL_AUTHOR } from "@/lib/content";
 import { formatPostDate } from "@/lib/dates";
 import { postMetadata } from "@/lib/seo";
 import { getPost, getPosts, postSchema, postSeoOverride } from "@/lib/public-blogs";
@@ -176,6 +177,19 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
               )}
             </div>
           )}
+
+          {/* Author box. Every post carries the same editorial byline, so the
+              bio lives in lib/content.ts rather than on each post. */}
+          <section className="orbit-author" aria-labelledby="orbit-author-name">
+            <p className="orbit-author__label">About the author</p>
+            <p className="orbit-author__name" id="orbit-author-name">
+              {EDITORIAL_AUTHOR.name}
+            </p>
+            <p className="orbit-author__bio">{EDITORIAL_AUTHOR.bio}</p>
+            <p className="orbit-author__more">
+              Explore more about our services at <Link href="/services">OrbitWorks</Link>.
+            </p>
+          </section>
           </div>
 
           {/*
@@ -229,7 +243,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
                   can help.
                 </p>
                 <Link href="/contact" className="orbit-aside__cta-link">
-                  Book a discovery call
+                  Book a free discovery call
                   <span aria-hidden="true"> →</span>
                 </Link>
               </div>

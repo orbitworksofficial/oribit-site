@@ -35,6 +35,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "AEO + GEO", href: "/products/aeo-geo", external: true },
     ],
   },
-  { label: "Blogs", href: "/blogs" },
+  { label: "Blog", href: "/blogs" },
   { label: "Contact", href: "/contact" },
 ];

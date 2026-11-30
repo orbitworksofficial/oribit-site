@@ -15,7 +15,7 @@ import sanitizeHtml from "sanitize-html";
 
 import { getDb, isDbConfigured } from "./db";
 import { COLLECTIONS, type BlogDoc, type CategoryDoc, type UserDoc } from "./models";
-import { BLOGS, type Post } from "./content";
+import { BLOGS, EDITORIAL_AUTHOR, type Post } from "./content";
 import { SITE_URL } from "./site";
 
 /**
@@ -217,7 +217,7 @@ function toPost(
     // equivalent now that posts are filed properly.
     kind: categoryName ?? "Insights",
     excerpt: doc.excerpt,
-    author: (doc.authorId && authors.get(String(doc.authorId))) || "OrbitWorks",
+    author: EDITORIAL_AUTHOR.name,
     readingMinutes: doc.readingMinutes || 1,
     /**
      * Empty rather than a stand-in. This used to fall back to a seeded post's
@@ -357,7 +357,6 @@ export async function postSeoOverride(slug: string, base: Metadata): Promise<Met
     ...base,
     title,
     description,
-    ...(row.seoKeywords ? { keywords: row.seoKeywords } : {}),
     ...(row.canonicalUrl ? { alternates: { canonical: row.canonicalUrl } } : {}),
     ...(row.robots
       ? {

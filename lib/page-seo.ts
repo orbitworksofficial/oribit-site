@@ -128,7 +128,6 @@ export async function pageMetadataFromDb(path: string): Promise<Metadata> {
     ...base,
     title,
     description,
-    ...(row.seoKeywords ? { keywords: row.seoKeywords } : {}),
     alternates: { canonical: row.canonicalUrl ?? `${SITE_URL}${path === "/" ? "" : path}` },
     robots: parseRobots(row.robots) ?? base.robots,
     openGraph: {
@@ -181,7 +180,6 @@ export async function metadataFromDb(path: string, base: Metadata): Promise<Meta
     ...base,
     title,
     description,
-    ...(row.seoKeywords ? { keywords: row.seoKeywords } : {}),
     ...(row.canonicalUrl ? { alternates: { canonical: row.canonicalUrl } } : {}),
     robots: parseRobots(row.robots) ?? base.robots,
     ...(row.ogTitle || row.ogDescription || ogImage

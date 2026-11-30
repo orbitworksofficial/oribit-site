@@ -21,6 +21,7 @@ const QUICK_LINKS = [
   { label: "Industries", href: "/industries" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "About", href: "/about" },
+  { label: "Blog", href: "/blogs" },
   { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
   { label: "Write for Us", href: "/write-for-us" },

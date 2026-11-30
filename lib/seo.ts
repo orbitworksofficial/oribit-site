@@ -16,7 +16,7 @@ const OG_IMAGE = {
   url: `${SITE_URL}/opengraph-image`,
   width: 1200,
   height: 1200,
-  alt: "Orbit Works: AI automation and IT services",
+  alt: "OrbitWorks: AI automation and IT services",
 };
 
 /**
@@ -98,7 +98,7 @@ export function pageMetadata(path: string): Metadata {
     openGraph: {
       type: "website",
       url,
-      siteName: "Orbit Works",
+      siteName: "OrbitWorks",
       title,
       description,
       locale: "en_US",
@@ -136,7 +136,7 @@ export function postMetadata(post: {
     openGraph: {
       type: "article",
       url,
-      siteName: "Orbit Works",
+      siteName: "OrbitWorks",
       title: post.title,
       description: post.excerpt,
       publishedTime: post.date,

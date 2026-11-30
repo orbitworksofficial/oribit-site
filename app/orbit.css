@@ -435,6 +435,23 @@ nav.header ul li.selected > a {
   background-color: var(--orbit-deep);
 }
 
+/* Decline sits beside Accept with equal weight in size, but no fill. */
+.orbit-cookie__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.cookie-warning .cta.cta--ghost {
+  background-color: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+
+.cookie-warning .cta.cta--ghost:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
 footer form input[type="submit"] {
   transition: color 0.3s var(--ease);
 }
@@ -1996,6 +2013,41 @@ main h3.deco-l:before {
   margin-top: 3rem;
   max-width: 68ch;
   padding-top: 2rem;
+}
+
+/* Author box at the end of every post. */
+.orbit-author {
+  border-top: 0.1rem solid var(--grey);
+  margin-top: 6rem;
+  max-width: 68ch;
+  padding-top: 3rem;
+}
+
+.orbit-author__label {
+  color: var(--slate);
+  font-size: 1.3rem;
+  letter-spacing: 0.08rem;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+.orbit-author__name {
+  font-size: 2.2rem;
+  font-weight: 500;
+  margin: 0 0 1.2rem;
+}
+
+.orbit-author__bio,
+.orbit-author__more {
+  font-size: 1.7rem;
+  font-weight: 300;
+  line-height: 1.6;
+  margin: 0 0 1.2rem;
+}
+
+.orbit-author__more a {
+  color: var(--orbit);
+  text-decoration: underline;
 }
 
 /**

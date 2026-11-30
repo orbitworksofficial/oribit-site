@@ -72,7 +72,7 @@ export default function Home() {
           <p className="orbit-intro__support wp-block-paragraph">{BRAND.supporting}</p>
           <p className="orbit-cta-row">
             <Link href="/contact" className="orbit-btn">
-              Book a Discovery Call
+              Book a Free Discovery Call
             </Link>
             <Link href="/services" className="orbit-btn orbit-btn--ghost">
               Explore Our Services
@@ -282,7 +282,7 @@ export default function Home() {
         <p className="has-text-align-center small wp-block-paragraph">{SECTIONS.ctaBody}</p>
         <p className="orbit-cta-row orbit-cta-row--center">
           <Link href="/contact" className="orbit-btn">
-            Book a Discovery Call
+            Book a Free Discovery Call
           </Link>
           <Link href="/contact" className="orbit-btn orbit-btn--ghost">
             Contact Us

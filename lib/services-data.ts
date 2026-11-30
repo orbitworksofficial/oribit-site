@@ -10,7 +10,7 @@
  *
  * `taglineHome` / `taglineHub` differ by a few words in the brief for buckets 2
  * and 3, so both are kept verbatim rather than reconciled. Each bucket carries
- * its own accent (the coloured markers in the brief) exposed to CSS as
+ * its own accent (the colored markers in the brief) exposed to CSS as
  * --bucket-accent.
  */
 
@@ -55,7 +55,7 @@ export const SERVICES_HOMEPAGE = {
 
 export const SERVICES_HUB = {
   heading: "Everything Your Business Needs. One Partner to Deliver It.",
-  sub: "Orbit Works delivers 13 specialist services across AI automation, digital marketing, cloud infrastructure, and on-demand tech talent. Every service works under one strategy.",
+  sub: "OrbitWorks delivers 13 specialist services across AI automation, digital marketing, cloud infrastructure, and on-demand tech talent. Every service works under one strategy.",
   ctaHeading: "Not Sure Which Service You Need?",
   ctaSub: "Start with a free 15-minute discovery call. We will listen to your challenges and tell you exactly which service will deliver the fastest result.",
   ctaButton: "Book a Free Discovery Call",
@@ -78,7 +78,7 @@ export const SERVICES_FAQS: Faq[] = [
   {
     question: "What are the top-rated IT service providers for small businesses?",
     answer:
-      "Top-rated providers are typically those with strong customer satisfaction, 24/7 support, and proven experience serving small to mid-sized businesses. Look for providers that appear on industry-recognized performance lists and offer scalable, customised solutions. The best choice depends on your specific industry, budget, and security requirements.",
+      "Top-rated providers are typically those with strong customer satisfaction, 24/7 support, and proven experience serving small to mid-sized businesses. Look for providers that appear on industry-recognized performance lists and offer scalable, customized solutions. The best choice depends on your specific industry, budget, and security requirements.",
   },
   {
     question: "How much do monthly IT support services cost per user?",
@@ -88,12 +88,12 @@ export const SERVICES_FAQS: Faq[] = [
   {
     question: "What is AI digital marketing?",
     answer:
-      "AI digital marketing applies artificial intelligence — such as machine learning, natural language processing, and predictive analytics — to automate, personalise, and optimise marketing campaigns across digital channels. It enables real-time bidding, audience segmentation, content generation, and performance tuning with minimal manual intervention. Essentially, AI handles data-driven tasks that were previously done by marketing teams.",
+      "AI digital marketing applies artificial intelligence — such as machine learning, natural language processing, and predictive analytics — to automate, personalize, and optimize marketing campaigns across digital channels. It enables real-time bidding, audience segmentation, content generation, and performance tuning with minimal manual intervention. Essentially, AI handles data-driven tasks that were previously done by marketing teams.",
   },
   {
     question: "How much does digital marketing cost?",
     answer:
-      "Digital marketing costs vary widely: agency fees average around $100–$150 per hour, with full-service projects typically starting from $10,000–$25,000. Monthly retainers for paid search or social ads often range from £1,000 to £5,000 (or equivalent), while the average cost per action is roughly $50 for search ads and $75 for display ads. Actual costs depend on your goals, industry competition, and campaign complexity.",
+      "Digital marketing costs vary widely: agency fees average around $100–$150 per hour, with full-service projects typically starting from $10,000–$25,000. Monthly retainers for paid search or social ads often range from $1,000 to $5,000, while the average cost per action is roughly $50 for search ads and $75 for display ads. Actual costs depend on your goals, industry competition, and campaign complexity.",
   },
   {
     question: "How to improve cybersecurity for remote employees?",
@@ -130,7 +130,7 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
         title: "AI Automation and GenAI",
         tagline: "The AI your competitors will wish they had first.",
         description:
-          "We design and deploy custom AI systems built around your exact business workflow. From intelligent chatbots that handle inbound enquiries around the clock, to GenAI applications that process documents, generate reports, and support decision-making. Every build is tailored. Nothing is templated.",
+          "We design and deploy custom AI systems built around your exact business workflow. From intelligent chatbots that handle inbound inquiries around the clock, to GenAI applications that process documents, generate reports, and support decision-making. Every build is tailored. Nothing is templated.",
         subServices: [
           "AI strategy and readiness assessment",
           "Custom AI chatbot and conversational agent development",
@@ -173,7 +173,7 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
           "Reporting dashboards and lead lifecycle analytics",
           "Integration with website forms, ad platforms, and booking tools",
         ],
-        who: "Any business running paid ads, receiving inbound enquiries, or managing a sales team.",
+        who: "Any business running paid ads, receiving inbound inquiries, or managing a sales team.",
         outcome:
           "Businesses using automated CRM follow-up close 35% more leads than those doing it manually.",
       },
@@ -202,7 +202,7 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
         title: "Paid Advertising Management",
         tagline: "Your ads, run by people who understand your business.",
         description:
-          "We manage Google Ads, Meta Ads, and LinkedIn Ads campaigns built around your specific client profile and revenue goals. Not just clicks. Qualified leads. Every campaign is built from scratch with custom copy, targeting, and creative briefs. We optimise weekly and report monthly with clear attribution showing you exactly which ad made you money.",
+          "We manage Google Ads, Meta Ads, and LinkedIn Ads campaigns built around your specific client profile and revenue goals. Not just clicks. Qualified leads. Every campaign is built from scratch with custom copy, targeting, and creative briefs. We optimize weekly and report monthly with clear attribution showing you exactly which ad made you money.",
         subServices: [
           "Google Search Ads and DemandGen campaigns",
           "Google Performance Max for e-commerce and lead generation",
@@ -223,7 +223,7 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
         description:
           "Paid ads stop the moment you stop paying. SEO and content marketing compound over time. We build your organic search presence through keyword strategy, technical SEO, and content that ranks. Combined with email and WhatsApp nurture sequences, this creates a full-funnel marketing engine that converts cold visitors into paying clients.",
         subServices: [
-          "Technical SEO audit and optimisation",
+          "Technical SEO audit and optimization",
           "Keyword research and content strategy",
           "Blog and landing page copywriting",
           "On-page and off-page SEO",
@@ -263,14 +263,14 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
         title: "Cloud Migrations and Modernization",
         tagline: "Move to the cloud. No downtime. No data loss. No surprises.",
         description:
-          "Whether you are moving from on-premise servers to AWS or Azure, or modernising a legacy system that is slowing your team down, we plan and execute cloud migrations with zero operational disruption. We handle the strategy, the technical migration, and the post-migration optimisation so your team never loses a working day.",
+          "Whether you are moving from on-premise servers to AWS or Azure, or modernizing a legacy system that is slowing your team down, we plan and execute cloud migrations with zero operational disruption. We handle the strategy, the technical migration, and the post-migration optimization so your team never loses a working day.",
         subServices: [
           "Cloud migration strategy and roadmap",
           "AWS, Azure, and Google Cloud migrations",
           "DevOps and CI/CD pipeline setup",
           "Cloud infrastructure automation and IaC",
           "Disaster recovery and business continuity planning",
-          "Cloud cost optimisation and performance monitoring",
+          "Cloud cost optimization and performance monitoring",
         ],
         who: "Businesses running on outdated infrastructure or scaling beyond what their current setup supports.",
         outcome: "Cloud-native businesses reduce IT infrastructure costs by an average of 30 to 40%.",
@@ -286,9 +286,9 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
           "Custom website design and development",
           "WordPress and Elementor Pro builds",
           "Shopify and e-commerce store development",
-          "WIX website builds and migrations",
+          "Wix website builds and migrations",
           "Landing page design and development",
-          "SEO-optimised site architecture",
+          "SEO-optimized site architecture",
           "Google Analytics 4, GTM, and Meta Pixel integration",
         ],
         who: "Businesses with outdated websites that do not generate leads or reflect their brand quality.",
@@ -323,7 +323,7 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
         subServices: [
           "MVP design and development",
           "Custom SaaS product development",
-          "Legacy system modernisation and migration",
+          "Legacy system modernization and migration",
           "Full product development team model",
           "API and microservices architecture",
           "UI/UX design and user research",
@@ -358,7 +358,7 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
         title: "IT Consulting and Strategy",
         tagline: "Technology advice without the enterprise price tag.",
         description:
-          "Before building anything, it is worth knowing whether you are building the right thing. Our IT consulting engagements start by assessing your current technology stack, identifying inefficiencies, security gaps, and missed opportunities. We then build a prioritised technology roadmap aligned to your business goals for the next 12 to 24 months.",
+          "Before building anything, it is worth knowing whether you are building the right thing. Our IT consulting engagements start by assessing your current technology stack, identifying inefficiencies, security gaps, and missed opportunities. We then build a prioritized technology roadmap aligned to your business goals for the next 12 to 24 months.",
         subServices: [
           "Current-state technology assessment and audit",
           "IT strategy and digital transformation roadmap",
@@ -381,7 +381,7 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
         subServices: [
           "Monthly platform and plugin updates",
           "Security monitoring and malware scanning",
-          "Performance optimisation and speed testing",
+          "Performance optimization and speed testing",
           "Content updates and copy changes",
           "Automated daily backups and recovery",
           "SEO health monitoring and technical fixes",
@@ -415,7 +415,7 @@ export const SERVICE_BUCKETS: ServiceBucket[] = [
         title: "Staff Augmentation and On-Demand IT Talent",
         tagline: "The right person for the job. Without the recruitment overhead.",
         description:
-          "Hiring a full-time developer, data engineer, or IT specialist in the US takes 6 to 12 weeks and costs $80,000 to $150,000 per year before benefits and equipment. With Orbit Works staff augmentation, you get pre-vetted, experienced tech professionals embedded in your team within 1 to 2 weeks. Offshore cost structure. US-aligned working hours and communication standards.",
+          "Hiring a full-time developer, data engineer, or IT specialist in the US takes 6 to 12 weeks and costs $80,000 to $150,000 per year before benefits and equipment. With OrbitWorks staff augmentation, you get pre-vetted, experienced tech professionals embedded in your team within 1 to 2 weeks. Offshore cost structure. US-aligned working hours and communication standards.",
         subServices: [
           "On-demand software developers (full-stack, frontend, backend)",
           "Data engineers and BI specialists",
