@@ -3432,6 +3432,19 @@ main .orbit-pagehero--center h1.deco-l {
   max-width: 42ch;
 }
 
+/* Inline links in a hero lead (e.g. /write-for-us). The theme strips link
+   styling, so without this they read as plain text. */
+.orbit-hero__lead a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.orbit-hero__lead a:hover {
+  color: var(--accent, currentColor);
+}
+
 .orbit-hero__ctas {
   display: flex;
   flex-wrap: wrap;

@@ -46,7 +46,7 @@ export default function WriteForUsForm() {
 
       if (data.success) {
         setStatus("success");
-        setMessage("Thanks for your pitch. We aim to reply within 5–7 business days.");
+        setMessage("Thanks for your pitch. We aim to reply within 2–3 business days.");
         form.reset();
       } else {
         setStatus("error");

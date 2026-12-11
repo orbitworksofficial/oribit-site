@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import FaqSection from "@/components/blocks/FaqSection";
 import PageHero from "@/components/blocks/PageHero";
@@ -143,12 +144,19 @@ export default function WriteForUs() {
         chip="Guest posting · content partnership"
         icon="blog"
         title="Write for Us: OrbitWorks Guest Posting & Content Partnership"
-        lead="OrbitWorks is an AI automation and IT services company helping businesses across 10+ countries scale through intelligent automation, cloud infrastructure, custom software, and data-driven marketing. Our blog is where founders, marketers, engineers, and technology leaders come to learn what actually works."
+        lead={
+          <>
+            <Link href="/">OrbitWorks</Link> is an AI automation and IT services company helping
+            businesses across 10+ countries scale through intelligent automation, cloud infrastructure,
+            custom software, and data-driven marketing. <Link href="/blogs">Our blog</Link> is where
+            founders, marketers, engineers, and technology leaders come to learn what actually works.
+          </>
+        }
         ctas={[
           { label: "Send a pitch", href: "#write-for-us-form" },
           { label: "Read the guidelines", href: "#guidelines", ghost: true },
         ]}
-        proof={["Free for standard contributions", "Dofollow link on approved posts", "Reply in 5–7 business days"]}
+        proof={["Free for standard contributions", "Dofollow link on approved posts", "Reply in 2–3 business days"]}
         image="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=70"
       />
 
@@ -284,7 +292,7 @@ export default function WriteForUs() {
           </p>
           <List items={PITCH_INCLUDES} />
           <p className="small tabletbodyxs wp-block-paragraph">
-            We aim to respond to all serious pitches within 5–7 business days.
+            We aim to respond to all serious pitches within 2–3 business days.
           </p>
         </div>
       </div>

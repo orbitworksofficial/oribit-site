@@ -29,7 +29,7 @@ export default function PageHero({
   icon: string;
   /** Renders very large — keep it to a short sentence. */
   title: string;
-  lead?: string;
+  lead?: React.ReactNode;
   ctas?: HeroCta[];
   /** Small reassurance points under the hero. */
   proof?: string[];
