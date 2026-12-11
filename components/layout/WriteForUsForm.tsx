@@ -16,12 +16,12 @@ import { useState } from "react";
 type Status = "idle" | "submitting" | "error" | "success";
 
 export const GUEST_POST_CATEGORIES = [
-  "AI & automation",
-  "Cloud & infrastructure",
-  "Software development",
-  "Digital marketing & SEO",
-  "Data & analytics",
-  "Business & strategy",
+  "Technology",
+  "Agentic AI",
+  "Marketing",
+  "Business",
+  "Website",
+  "Paid / sponsored placement",
 ];
 
 export default function WriteForUsForm() {
@@ -46,7 +46,7 @@ export default function WriteForUsForm() {
 
       if (data.success) {
         setStatus("success");
-        setMessage("Thanks for your pitch. We reply to every one within 5 business days.");
+        setMessage("Thanks for your pitch. We aim to reply within 5–7 business days.");
         form.reset();
       } else {
         setStatus("error");
@@ -81,7 +81,7 @@ export default function WriteForUsForm() {
         </div>
 
         <div className="orbit-field">
-          <label htmlFor="wf-website">Website or LinkedIn</label>
+          <label htmlFor="wf-website">Your website</label>
           <input
             id="wf-website"
             type="url"
@@ -104,7 +104,7 @@ export default function WriteForUsForm() {
         </div>
 
         <div className="orbit-field orbit-field--full">
-          <label htmlFor="wf-topic">Proposed title</label>
+          <label htmlFor="wf-topic">Working title</label>
           <input
             id="wf-topic"
             type="text"
@@ -123,12 +123,12 @@ export default function WriteForUsForm() {
             rows={6}
             required
             maxLength={5000}
-            placeholder="Who is it for, what will they learn, and a short outline of the main points."
+            placeholder="A working title, a 2–3 sentence summary, and the keyword or category your article targets."
           />
         </div>
 
         <div className="orbit-field orbit-field--full">
-          <label htmlFor="wf-samples">Links to your published work</label>
+          <label htmlFor="wf-samples">Writing sample or previous work</label>
           <textarea
             id="wf-samples"
             name="samples"
@@ -148,8 +148,8 @@ export default function WriteForUsForm() {
           <label className="orbit-check" htmlFor="wf-guidelines">
             <input id="wf-guidelines" type="checkbox" name="guidelines" required />
             <span>
-              My post will be original, unpublished elsewhere and written by me. I have read the
-              guidelines above.
+              My article will be original and not published elsewhere, and I have read the
+              submission guidelines above.
             </span>
           </label>
         </div>

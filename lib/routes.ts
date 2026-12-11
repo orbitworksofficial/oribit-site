@@ -116,9 +116,9 @@ export const ROUTES: Record<string, RouteChrome> = {
     body: `${THEME} contact-template nav-black`,
     nav: "black",
     selected: null,
-    title: "Write for Us | Guest Posts on AI, Cloud and Software | OrbitWorks",
+    title: "Write for Us | Guest Posting on Tech, AI & Marketing | OrbitWorks",
     description:
-      "Pitch a guest post to OrbitWorks. We publish practical, original posts on AI, automation, cloud and software for business owners.",
+      "Write for OrbitWorks. Free guest posting on technology, agentic AI, marketing, business and websites, with a dofollow link on approved articles. Pitch today.",
   },
   // Not in the nav, but linked from the footer and the cookie banner.
   "/legal": {
