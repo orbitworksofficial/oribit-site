@@ -335,6 +335,11 @@ const readSeo = cache(
 
 function absolute(url: string | undefined): string | undefined {
   if (!url) return undefined;
+  // A pasted "blob:" (e.g. blob:https://chatgpt.com/...), "data:" or "file:" address
+  // only exists in the browser it was copied from. Treated as a site path it
+  // became orb-itworks.com/blob:https://... and Google reported it as a 404, so
+  // anything with a non-web scheme is dropped and the default image is used.
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url) && !/^https?:/i.test(url)) return undefined;
   return /^https?:\/\//i.test(url) ? url : `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`;
 }
 
@@ -344,6 +349,39 @@ function absolute(url: string | undefined): string | undefined {
  * clearing one in the dashboard restores the sensible default rather than
  * shipping an empty tag.
  */
+/**
+ * The dashboard's canonical URL for a post, or undefined to keep the post's own.
+ *
+ * Search Console reported 404s for orb-itworks.com/<slug> because seven posts
+ * carried canonicals left over from the old site: no /blogs/ prefix, the wrong
+ * letter case (/…-for-USA-businesses) or a phrase in place of a slug
+ * (/mobile%20app%20development). A canonical tells Google which address is the
+ * real one, so it kept crawling those dead addresses and treating the live post
+ * as the duplicate.
+ *
+ * So a canonical on our own domain is honoured only when it names a post that
+ * exists, and is rewritten to that post's exact slug. Anything else on this
+ * domain falls back to the post's own URL. A canonical on another domain (an
+ * article first published elsewhere) is a deliberate choice and kept as typed.
+ */
+async function postCanonical(raw: string | undefined): Promise<string | undefined> {
+  if (!raw) return undefined;
+  let url: URL;
+  try {
+    url = new URL(raw, SITE_URL);
+  } catch {
+    return undefined;
+  }
+  const bare = (h: string) => h.toLowerCase().replace(/^www\./, "");
+  if (bare(url.hostname) !== bare(new URL(SITE_URL).hostname)) return raw;
+
+  const match = /^\/blogs\/([^/]+)\/?$/.exec(decodeURIComponent(url.pathname));
+  if (!match) return undefined;
+  const wanted = match[1].toLowerCase();
+  const post = (await getPosts()).find((p) => p.slug.toLowerCase() === wanted);
+  return post ? `${SITE_URL}/blogs/${post.slug}` : undefined;
+}
+
 export async function postSeoOverride(slug: string, base: Metadata): Promise<Metadata> {
   const row = await readSeo(slug);
   if (!row) return base;
@@ -352,12 +390,13 @@ export async function postSeoOverride(slug: string, base: Metadata): Promise<Met
   const description = row.seoDescription ?? (base.description as string | undefined);
   const ogImage = absolute(row.ogImage);
   const twImage = absolute(row.twitterImage);
+  const canonical = await postCanonical(row.canonicalUrl);
 
   return {
     ...base,
     title,
     description,
-    ...(row.canonicalUrl ? { alternates: { canonical: row.canonicalUrl } } : {}),
+    ...(canonical ? { alternates: { canonical } } : {}),
     ...(row.robots
       ? {
           robots: {

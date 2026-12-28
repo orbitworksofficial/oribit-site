@@ -105,6 +105,11 @@ const readRow = cache(
 /** Absolute URL for an admin-supplied image, which may be a site-relative path. */
 function absolute(url: string | undefined): string | undefined {
   if (!url) return undefined;
+  // A pasted "blob:" (e.g. blob:https://chatgpt.com/...), "data:" or "file:" address
+  // only exists in the browser it was copied from. Treated as a site path it
+  // became orb-itworks.com/blob:https://... and Google reported it as a 404, so
+  // anything with a non-web scheme is dropped and the default image is used.
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url) && !/^https?:/i.test(url)) return undefined;
   return /^https?:\/\//i.test(url) ? url : `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`;
 }
 
