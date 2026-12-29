@@ -1070,6 +1070,94 @@ body.adm-body [data-transition] {
   text-decoration: underline;
 }
 
+/* Editor-only cue for the link type: solid = dofollow, dashed = nofollow,
+   dotted = sponsored. Not shipped to the public post. */
+.adm-rt__area a[rel~="nofollow"] {
+  text-decoration-style: dashed;
+}
+
+.adm-rt__area a[rel~="sponsored"] {
+  text-decoration-style: dotted;
+}
+
+/* ---------------------------------------------------------- link box -- */
+.adm-rt__link {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.adm-rt__link-url {
+  display: grid;
+  gap: 6px;
+}
+
+.adm-rt__link-url > span,
+.adm-rt__link-types legend {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.adm-rt__link-types {
+  border: 0;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.adm-rt__link-types legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.adm-rt__link-type {
+  align-items: baseline;
+  cursor: pointer;
+  display: flex;
+  font-size: 13px;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.adm-rt__link-type input {
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.adm-rt__link-type span {
+  color: var(--muted);
+}
+
+.adm-rt__link-type strong {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.adm-rt__link-note {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin: 0;
+}
+
+.adm-rt__link-tab {
+  font-size: 13px;
+  margin: 0;
+}
+
+.adm-rt__link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
 .adm-rt__area hr {
   border: 0;
   border-top: 1px solid var(--line);

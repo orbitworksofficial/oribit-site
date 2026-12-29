@@ -67,6 +67,183 @@ function Btn({
   );
 }
 
+/**
+ * Link type, chosen per link in the link box.
+ *
+ *   dofollow  — a plain link; passes ranking credit (Google's default).
+ *   nofollow  — rel="nofollow"; a hint not to pass credit.
+ *   sponsored — rel="sponsored"; what Google asks for on paid placements.
+ *
+ * Until this existed every link was forced to rel="nofollow", which also
+ * stripped credit from our own internal links and contradicted the dofollow
+ * link the Write for Us page offers.
+ */
+type LinkType = "dofollow" | "nofollow" | "sponsored";
+
+/** A link to this site: a relative path, an in-page anchor, or our own host. */
+function isInternal(href: string): boolean {
+  const h = href.trim();
+  if (h.startsWith("/") || h.startsWith("#")) return true;
+  return /^https?:\/\/(www\.)?orb-itworks\.com(\/|$|[?#])/i.test(h);
+}
+
+/** Read the type back off a stored rel, so an existing link opens as it was saved. */
+function typeFromRel(rel: string | null | undefined): LinkType {
+  const tokens = (rel ?? "").toLowerCase().split(/\s+/);
+  if (tokens.includes("sponsored")) return "sponsored";
+  if (tokens.includes("nofollow")) return "nofollow";
+  return "dofollow";
+}
+
+/**
+ * The rel value to store. `noopener` only matters for a new tab. `noreferrer`
+ * is left off on purpose: it hides us as the referrer, so a site we link to
+ * could not see the visits we send them, which defeats the point of a backlink.
+ */
+function relFor(type: LinkType, newTab: boolean, internal: boolean): string | null {
+  const tokens: string[] = [];
+  if (!internal && type !== "dofollow") tokens.push(type);
+  if (newTab) tokens.push("noopener");
+  return tokens.length ? tokens.join(" ") : null;
+}
+
+const LINK_TYPES: { value: LinkType; label: string; hint: string }[] = [
+  { value: "dofollow", label: "Dofollow", hint: "Passes ranking credit to the page you link to." },
+  { value: "nofollow", label: "Nofollow", hint: "Clickable, but tells Google not to pass credit." },
+  { value: "sponsored", label: "Sponsored", hint: "For paid or sponsored links, as Google requires." },
+];
+
+/**
+ * The link box: URL, link type and new-tab choice, shown under the toolbar.
+ *
+ * Replaces window.prompt, which could only ask for a URL. It sits inside the
+ * post's <form>, so Enter is intercepted (it would otherwise save the post) and
+ * none of its inputs carry a `name` (so nothing here is submitted with it).
+ */
+function LinkPanel({ editor, onClose }: { editor: Editor; onClose: () => void }) {
+  const current = editor.getAttributes("link") as {
+    href?: string;
+    rel?: string | null;
+    target?: string | null;
+  };
+  const editing = Boolean(current.href);
+
+  const [href, setHref] = useState(current.href ?? "https://");
+  const [type, setType] = useState<LinkType>(editing ? typeFromRel(current.rel) : "dofollow");
+  const [newTab, setNewTab] = useState(editing ? current.target === "_blank" : true);
+  const urlRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    urlRef.current?.focus();
+    urlRef.current?.select();
+  }, []);
+
+  const internal = isInternal(href);
+
+  const apply = () => {
+    const url = href.trim();
+    if (!url || url === "https://") return;
+    const attrs = {
+      href: url,
+      rel: relFor(type, newTab, internal),
+      target: newTab ? "_blank" : null,
+    };
+    const chain = editor.chain().focus();
+    if (editor.state.selection.empty && !editor.isActive("link")) {
+      // Nothing selected: insert the URL itself as the link text, rather than
+      // silently doing nothing.
+      chain.insertContent({ type: "text", text: url, marks: [{ type: "link", attrs }] }).run();
+    } else {
+      chain.extendMarkRange("link").setLink(attrs).run();
+    }
+    onClose();
+  };
+
+  const remove = () => {
+    editor.chain().focus().extendMarkRange("link").unsetLink().run();
+    onClose();
+  };
+
+  return (
+    <div
+      className="adm-rt__link"
+      role="group"
+      aria-label="Link settings"
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          apply();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          editor.commands.focus();
+          onClose();
+        }
+      }}
+    >
+      <label className="adm-rt__link-url">
+        <span>Link URL</span>
+        <input
+          ref={urlRef}
+          className="adm-input"
+          type="text"
+          inputMode="url"
+          value={href}
+          onChange={(e) => setHref(e.target.value)}
+          placeholder="https://example.com or /services"
+        />
+      </label>
+
+      {internal ? (
+        <p className="adm-rt__link-note">
+          Link to your own site. Always dofollow, so your pages keep the ranking credit.
+        </p>
+      ) : (
+        <fieldset className="adm-rt__link-types">
+          <legend>Link type</legend>
+          {LINK_TYPES.map((t) => (
+            <label key={t.value} className="adm-rt__link-type">
+              <input
+                type="radio"
+                checked={type === t.value}
+                onChange={() => setType(t.value)}
+              />
+              <span>
+                <strong>{t.label}</strong> {t.hint}
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+
+      <label className="adm-check adm-rt__link-tab">
+        <input type="checkbox" checked={newTab} onChange={(e) => setNewTab(e.target.checked)} />
+        <span>Open in new tab</span>
+      </label>
+
+      <div className="adm-rt__link-actions">
+        {editing && (
+          <button type="button" className="adm-btn adm-btn--link adm-btn--sm" onClick={remove}>
+            Remove link
+          </button>
+        )}
+        <button
+          type="button"
+          className="adm-btn adm-btn--ghost adm-btn--sm"
+          onClick={() => {
+            editor.commands.focus();
+            onClose();
+          }}
+        >
+          Cancel
+        </button>
+        <button type="button" className="adm-btn adm-btn--sm" onClick={apply}>
+          {editing ? "Update link" : "Add link"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function Toolbar({
   editor,
   onPickImage,
@@ -78,6 +255,7 @@ function Toolbar({
   onToggleOutline: () => void;
   outlineOpen: boolean;
 }) {
+  const [linkOpen, setLinkOpen] = useState(false);
   // Re-render the toolbar as the selection moves, so the active states track
   // the cursor rather than freezing at their first-paint values.
   const [, force] = useState(0);
@@ -91,16 +269,7 @@ function Toolbar({
     };
   }, [editor]);
 
-  const link = () => {
-    const prev = editor.getAttributes("link").href as string | undefined;
-    const url = window.prompt("Link URL", prev ?? "https://");
-    if (url === null) return;
-    if (url === "") {
-      editor.chain().focus().extendMarkRange("link").unsetLink().run();
-      return;
-    }
-    editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
-  };
+  const link = () => setLinkOpen((v) => !v);
 
   /**
    * Insert an image by uploading from the device rather than pasting a path.
@@ -110,6 +279,7 @@ function Toolbar({
   const image = () => onPickImage();
 
   return (
+    <>
     <div className="adm-rt__bar">
       <Btn on={() => editor.chain().focus().toggleBold().run()} active={editor.isActive("bold")} title="Bold">
         <strong>B</strong>
@@ -192,7 +362,7 @@ function Toolbar({
 
       <span className="adm-rt__sep" />
 
-      <Btn on={link} active={editor.isActive("link")} title="Insert or edit link">
+      <Btn on={link} active={linkOpen || editor.isActive("link")} title="Insert or edit link">
         Link
       </Btn>
       <Btn on={image} title="Insert image">
@@ -222,6 +392,8 @@ function Toolbar({
         ↷
       </Btn>
     </div>
+    {linkOpen && <LinkPanel editor={editor} onClose={() => setLinkOpen(false)} />}
+    </>
   );
 }
 
@@ -287,7 +459,14 @@ export default function RichText({ name, defaultValue }: Props) {
         // Matches the sanitiser's URI allow-list, so a scheme accepted here is
         // never dropped at render time.
         protocols: ["http", "https", "mailto", "tel"],
-        HTMLAttributes: { rel: "noopener noreferrer nofollow", target: "_blank" },
+        /**
+         * Defaults for a link that carries no rel/target of its own — a URL
+         * typed straight into the text and auto-linked. Dofollow, new tab.
+         * Links chosen in the link box set their own rel per link, and links in
+         * older posts keep the rel they were saved with (it is read back from
+         * the stored HTML), so changing this does not touch existing posts.
+         */
+        HTMLAttributes: { rel: "noopener", target: "_blank" },
       }),
       Image.configure({ inline: false }),
       Underline,
